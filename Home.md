@@ -1,6 +1,6 @@
 ### 综述
 * [关于MaNGOS](https://github.com/cmangos/mangos-wotlk#readme)
-* [新手指南](https://github.com/cmangos/issues/wiki/Beginners-Guide-Home)
+* [新手指南](https://github.com/vanrhy/linguister/wiki/%E6%96%B0%E6%89%8B%E6%8C%87%E5%8D%97)
 * [安装说明](https://github.com/cmangos/issues/wiki/Installation-Instructions)
 * [常见问题](https://github.com/cmangos/issues/wiki/FAQ-Frequently-Asked-Questions)
 
