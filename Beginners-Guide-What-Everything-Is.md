@@ -1,103 +1,102 @@
-What follows is an explanation of all the pieces to CMaNGOS from a beginner's perspective so that you can better grasp _why_ everything works. Even if you follow the instructions step-by-step, you may end up with a working server but have absolutely no idea how or why which makes it difficult to replicate, make changes, or fix things.
+下面从初学者的角度解释所有的模块是如何工作的. 你可以按照说明一步一步来, 你可以得到一台运行的服务器但是你不会知道它是如何运作的或者遇到问题你也不知道怎么去解决.
 
 # Github
-As described earlier, Github is a networking tool and a location to store data. In most cases, the data is code for various applications. Users can follow certain projects and comment on things while also contributing by suggesting changes, giving feedback and collaborating with others.
+像之前说的,Github是一个用来储存数据的网络工具.在大部分情况下,这些数据都是各种应用的代码.用户可以跟随某个项目并且做出评论,贡献代码,反馈以及与其他人合作.
 
-### CMaNGOS Repositories
-The CMaNGOS project has a repository located at [https://github.com/cmangos](https://github.com/cmangos) which itself contains sub-repositories for each version of WoW currently supported. Each repository contains an assortment of folders and files which make up the code structure of all "server side" applications needed to host a WoW server.
+## CMaNGOS Repositories (CMaNGOS 仓库)
+CMaNGOS 有一个仓库位于 [https://github.com/cmangos](https://github.com/cmangos) ,它包含对应每一个WOW游戏版本的项目.每个储藏库都包含要创建一个WOW服务器端的所有文件和代码.
 
-When you follow the installation instructions you will be directed to retrieve the code from these repositories and store them on your local computer. You will then use a compiler to compile the code which produces a bunch of files and applications. 
+你可以按照安装指南查看代码并将它下载到本地电脑上.然后你可以用一个编译器来编译代码生成一堆文件以及运行程序.
 
-### Commits
-When things are changed on a repository it is referred to as a "commit" and assigned a unique tag to identify it. Commits can only be completed by users with the proper permissions to a repository to keep the process stable. This way any user can submit a suggested change but only the developers with the most experience can actually update the repository.
+## Commits (提交)
+当仓库发生一些改变被称为一次提交并且会分配一个唯一标识来标记这次修改.只有拥有特定权限的用户才可以提交改变.任何用户都可以提交更改建议,但是只有项目的开发人员才能更新储存库.
 
-### Issues/Bugs
-Bugs are typically reported and tracked on Github via the "Issues Tracker." CMaNGOS uses a centralized issue tracker for all repositories located [here](https://github.com/cmangos/issues/issues) instead of having multiple trackers for each individual version. Until you really know what you are doing, it is recommended that you don't start off submitting what you think are bugs into the issues tracker. Most of the time (for newbies), it is something you missed with the installation or configuration steps. Once you get a handle on everything, then you can start submitting bugs when you come across them (and you definitely should, it is the only way the developers will know if something needs fixing!).
+## Issues/Bugs (问题/Bugs)
+Bugs和问题追踪通常是在Github里的"Issues Tracker"里,CMaNGOS 在这里使用一个集中的问题追踪器对所有储存库进行追踪.直到你真正知道自己在做什么,建议不要随便提交问题追踪器.因为大多数时候(新手上路),只是漏掉了安装或者配置的某个过程.真正掌握CMaNGOS以后,当你遇到BUG就可以通过问题追踪器提交这些BUG(并且你要知道,这是开发者唯一知道他们需要修复BUG的路径).
 
-# cmangos.net Forums
-The forums at [cmangos.net](http://cmangos.net/) are where you go to ask questions and get help as well as make suggestions or provide feedback. Check it out and register an account! Everyone is very friendly and helpful and can answer just about any question or issue you have. That being said, please try to search for your issues in the installation instructions and forums before posting as there may already be an answer somewhere.
+## cmangos.net Forums (cmangos.net 论坛)
+[cmangos.net](cmangos.net) 论坛是你提交问题,获得帮助,提交建议以及获取反馈的地方.过来注册个账号看看吧!这里大家都很友好,乐于助人并且能回答大部分的问题.话虽如此,在此之前还是请您先到"issues",安装指南或者论坛上搜索下是否有重复的问题以避免重复提交.
 
-# MySQL Server and Databases
-At the beginning of the installation instructions you are advised to setup a MySQL Server and have it running before continuing. There is no guide for setting up a MySQL Server within the CMaNGOS project because MySQL does not exist solely for CMaNGOS, in fact it is used by a _lot_ of different applications around the world. Subsequently you will find that there are numerous guides for setting up and configuring MySQL servers and other products from MySQL all over the internet. Do some google searches and you should find one that suits your needs.
+## MySQL Server and Databases
+首先在安装指南里要求在进行其他操作前安装MySQL服务器并且运行.这里没有指导安装MySQL服务器的方法,因为MySQL是没有专门针对CMaNGOS的.事实上它是由不同的应用程序使用的.你可以在互联网上找到许多安装和配置MySQL服务器的指导,去Google上搜索应该能找到一个你需要的.
 
-The MySQL Server houses a vast amount of information broken down into databases. These databases tell the CMaNGOS game what actually exists in each server including: account names and passwords, characters, inventories, objects, items, npcs, enemies, loot, bosses, quests, guilds, resource nodes, etc. Basically, if you have an "empty" database and you log in to your game server, nothing will exist. I would just be a big empty world. You could think of the game server as a castle but it only has the terrain, a moat, walls and nothing else. When you link the game server to a database, it then populates the castle with a gate, drawbridge, windows, guards, weapons, food, and any other objects that the player can interact with or see.
+MySQL服务器将大量的信息存储在数据库中.这些数据库告诉CMaNGOS每台服务器实际存放的信息：登陆用名和密码,角色信息,数据,对象,物品,NPC,敌对目标,战利品,boss信息,任务信息,工会信息,资源节点等等.基本上如果你有个空的数据库并且你登陆到你的游戏服务器,那么什么都不会存在.只是一个大的什么都没有的世界.你可以想象游戏服务器就像一个城堡,但是没有地形,没有护城河也没有城墙以及其他的物件.当你将游戏服务器连接到一个存在信息的数据库,然后城堡增加了城门,吊桥,窗户,守卫,武器,食物和其他一些玩家可以看得到的对象.
 
-Within each database you will find a number of "tables" which can be thought of like different excel spreadsheets which have the actual information. So in descending order, here is a breakdown of a MySQL Server:
+你会发现每个数据库中有很多表,你可以把它看成不同的Excel表.下面是由上往下的数据库分析图：
 
 **MySQL Server > Database > Table > Information**
 
-![](http://i.imgur.com/3VdQ0yn.jpg)
+![](https://camo.githubusercontent.com/53df0b73c6130922820b583fc9844b9c2ed6e6a6/687474703a2f2f692e696d6775722e636f6d2f3356645130796e2e6a7067)
 
-It is highly recommended that you obtain an SQL Client (such as SQLyog) as it will really help you to visualize what is going on in the database and how it is structured.
+强烈建议你获取一个SQL的客户端(比如 SQLyog),它将帮助你了解什么事结构化数据库.
 
-## Where is this server?
-The MySQL Server application will run in the background of your computer (for windows users you can see it in the "Services" tab of Task Manager):
+## Where is this server?(这个服务器在哪里?)
+MySQL应用服务是后台运行着(Windows中可以从任务管理器的服务中查看).
 
-![](http://i.imgur.com/VtZjLAk.png)
+![](https://camo.githubusercontent.com/902e0d61e529225319075d4bf940803f35f4d8f7/687474703a2f2f692e696d6775722e636f6d2f56745a6a4c416b2e706e67)
 
-You can start up and shutdown your MySQL Server at will but it will need to be running in order for your game server to access the database. You may find it beneficial to pick up an SQL server utility which monitors your SQL server and gives you a simple menu to start and stop it from.
+你可以启动和关闭MySQL服务器除此以外需要运行游戏服务器来访问数据库.你可能需要一个管理SQL服务器的工具来启动和停止它.
 
-## CMaNGOS Databases
-Once you have a MySQL Server running and finish the installation instructions for CMaNGOS you will find four new "databases" inside: realmd, characters, mangos, and scriptdev2. What follows is a quick summary of what each database contains.
+# CMaNGOS Databases (CMaNGOS 数据库)
+一旦你安装运行MySQL服务器并完成 CMaNGOS 安装指南 你会发现有4个新的数据库：realmd, characters, mangos以及scriptdev2(有的数据库可能会将scriptdev2里的表放在mangos中).接下来将简单介绍下每个数据库中包含的信息.
 
-### realmd database
-This database contains the game server and player account information. Within the database you will find a table called realmlist which contains the information for directing your WoW game client to your game server. There are also tables containing the accounts for logging into your game server as well as banned accounts and a few other tables for similar information.
+## realmd database (realmd 数据库)
+该数据库包含服务器以及玩家账号信息.在这个数据库里你可以看到一张'realmlist'的表用来引导游戏客户端连接游戏服务器的信息.数据库也包含玩家登陆服务器的账户信息以及禁止登陆等信息.
 
-### characters database
-This database contains multiple tables which store the information relative to each character in the game: what their skills are, what talents they've selected, the guild they belong to, what is in their inventory, etc.
+## characters database (characters 数据库)
+该表包含许多表对应游戏相应的角色信息：他们的技能是什么,他们选择的天赋,属于的工会,以及他们的物品清单等等.
 
-### mangos database
-This database contains everything about the actual game world: items, resource nodes, npcs, enemies, quests; everything down to the last crate stacked up in a corner of Stormwind. This database is obviously the largest.
+## mangos database (mangos 数据库)
+该数据库包含实际游戏世界里的所有事物：物品,资源,NPC,敌对生物,任务;这些东西最后组成了暴风城角落里的箱子.显然这是最大的一个数据库.
 
-### scriptdev2 database
-This database is for special "scripts" which direct events that occur in the game. A script is exactly what it sounds like: a set of directions. Only these directions are for non-player creatures and objects to follow (think of it like the script to a play but the play is based on what the audience is doing). How do Stormwind guards know to patrol paths around the city and attack bad guys when they show up? A script tells them. Some scripts are built into the game itself while others are mapped out in the mangos database. ScriptDev2 is a more advanced system used for complicated scripts like boss fights and big events.
+## scriptdev2 database (scriptdev2 数据库)
+该数据库记录在游戏中触发的的脚本.一个脚本就像：一组指示,只有非玩家的生物和对象使用(想象着就是这个脚本的受众在玩一样).暴风城的守卫怎么知道巡逻的路径以及攻击敌对的生物呢?一个脚本就可以搞定.一些脚本构建在游戏本身而有些则在mongos数据库中.ScriptDev2 是一个更加高级的系统用于复杂的脚本,比如boss战斗和一些大的事件.
 
-# Executable Applications
-Executable applications (often referred to as "binaries") are part of the files created when you finish compiling the code. These particular files end with .exe as you may have noticed many applications on a computer do. There are really only two important executable files generated from the CMaNGOS code: realmd.exe and mangosd.exe. When you "start up" a server you will really just run both of these applications and let them do all of the work. If there are issues with your configuration or databases, they will give you detailed error messages advising what needs to be looked at. Your server will continue to operate as long as these two applications are running.
+# 可执行应用程序
+可执行应用程序(通常被认为是一个'二进制程序')是当你完成编译后生成的文件的一部分.你可以注意到电脑上的许多应用程序特点都是以.exe为文件名后缀的.CMaNGOS其实产生的有两个很重要的可执行文件:realmd.exe和mangosd.exe.当你想要启动服务器你需要两个程序都正确的运行.如果你的配置或者数据库存在问题,它们会显示你所需要知道的错误信息.这两个程序正常运行你的服务器就可以一直运行.
 
-### realmd
-The realmd.exe file is the first level of connectivity with your WoW client. When the game starts it will try to connect to a realmd type server. When you type in your login information realmd attempts to match it with the accounts it has stored in the database and then moves you on to select a realm.
+## realmd
+realmd.exe是WOW客户端连接服务器的第一个关口.当游戏启动会尝试连接一个realmd类的服务器,并且提交登陆信息后会尝试与数据库中的账号进行匹配匹配通过后会选择对应的服务器.
 
-### mangosd
-The mangosd.exe file is the actual game server itself (known more commonly as a realm). While it is running you will see all sorts of messages appearing while events are going on and you can even type commands into it for the server to execute.
+## mangosd
+mangosd.exe是真正的游戏服务器(通常被称为一个领域).当你运行它以后会看到许多事件的消息产生,你甚至可以在控制台中输入命令以执行它们.
 
+# 配置文件
+安装指南中有一部分提到将几个.conf的文件移动到"run"文件夹中.这些就是用来决定你的服务器怎样去运行的配置文件.你所需要做的就是按照提示的参数修改配置参数以按照你的想法去运行服务器.
 
-# Configuration Files
-Part of the installation instructions will have you moving several text documents over to your "run" folder and renaming them so that they end with .conf. These are the configuration files that determine how your server will operate. All you have to do is edit the values according to the instructions provided inside each one to make things run how you want them to.
+## realmd.conf
+这个文件是用来告诉realmd.exe程序应该用哪个数据库来储存账户信息.你还可以配置一些基本的锁功能,以禁止一些IP的和没有安全证书的机器登陆.
 
-### realmd.conf
-This file is used to tell your realmd.exe application which database to use to store account information. You can also configure some basic features for locking accounts and banning IPs that attempt to login with bad credentials too often.
+## mangosd.conf
+这也许是最重要的一个配置文件,mangosd.conf包含了许多变量以告诉你mangosd.exe使用哪个数据库读取角色,账户以游戏的世界信息.你可以调整不同的属性值来调整如 XP率, PVP设置等(只要看看文档说明就可以明白该怎样改变相关的设置).
 
-### mangosd.conf
-Perhaps the most important configuration file, mangosd.conf contains a multitude of variables which (most importantly) tell your mangosd.exe application which databases to use for characters, accounts, and the game world. You can also adjust a number of different settings for how the realm behaves such as xp rates, pvp, and much more (just look through the document and read the instructions to see what all you can change).
+## scriptdev2.conf
+这个文件就只有一件事,那就是告诉mangosd.exe程序scriptdev2数据库在哪里.
 
-### scriptdev2.conf
-There is only one thing to configure on this file and that is to tell your mangosd.exe application which scriptdev2 database to use.
+## ahbot.conf
+这是一个可选的配置文件,如果添加到了你的"run"文件夹中你将可以使用拍卖行机器人(机器人系统可以模拟一个活跃的拍卖系统进行买卖,就像有许多玩家在服务器中一样).
 
-### ahbot.conf
-This is an optional configuration file which, if added to your "run" folder will enable you to use the AH bot (a bot system that simulates an active auction house that buys and sells things to make it feel like there are more players on the server).
+## mods.conf
+另一个可选配置文件,用来启动和禁用与标准游戏不同的内容.
 
-### mods.conf
-Another optional file which will allow you to enable or disable special modifications for your server that are not part of the standard game.
+#游戏资源
+在安装指南中的最后一步是从WOW客户端中提取"资源".你需要将产生的四个文件夹移动到"run"文件夹下使得游戏服务器能够运行: dbc, maps, vmaps, 以及 mmaps.
 
-# Game Resources
-One of the last steps in the installation instructions has you extract "resources" from your WoW client. This process produces four folders that then need to be moved into your "run" folder in order for the game server to function: dbc, maps, vmaps, and mmaps.
+## DBCs
+DBC文件提供游戏的细节如法术.你可能知道大多数法术和物品的简单信息都包含在数据库中,而更详细的信息则包含在DBC文件中.
 
-### DBCs
-DBCs are game files which provide details on things like spells. You might notice that the majority of "simple" spells and items are contained within the databases whereas more complex ones can only be stored in the DBCs.
+## MAPS
+非常直接：maps文件夹下包含的是服务器需要用的所有地图文件(实际的世界环境).
 
-### MAPS
-Pretty straight forward: the maps folder contains all of the physical maps that the server will be running (the actual world environment).
+## VMAPS
+Vmaps类似是覆盖在地图上的物件,从而告知玩家和生物哪些物件是横向阻塞的如树木,建筑物以及箱子等.
 
-### VMAPS
-Vmaps are like overlays for maps that specify how "line of site" (LOS) is calculated for players and creatures. So basically they tell the game server where objects are that obstruct LOS like trees, buildings, and crates.
+## MMAPS
+Mmaps类似告诉生物和npc不能越过的边缘.它不是必须的,但是能增强游戏体验,没有理由不使用它.注意,创建mmaps需要几个小时,你可以离开或者小睡一会儿.当你运行ExtractResources.sh脚本提取资源时,会提示你是否提取mmaps.
 
-### MMAPS
-Mmaps are similar overlays that tell the server where to route creatures and NPCs so that they don't run over top of rocks and fence posts. They aren't technically necessary but they greatly enhance the game experience and there isn't really a good reason _not_ to use them. Note that creating the mmaps can take several hours so you may want to start the process before going to bed or leaving for work. When you extract resources from the client using the ExtractResources.sh script it will tell you this and even give you an option to delay the mmaps.
+#好了,现在我们该干些什么呢?
+现在我们继续探讨这些类容是如何在一起工作的.
 
-## Okay that's great, now what?
-Now we move on to how all of these things work together.
+**Next**: [所有事物如何相互配合](https://github.com/cmangos/issues/wiki/Beginners-Guide-How-Everything-Fits-Together)
 
-Next: [How Everything Fits Together](https://github.com/cmangos/issues/wiki/Beginners-Guide-How-Everything-Fits-Together)
-
-[Beginner's Guide Home](https://github.com/cmangos/issues/wiki/Beginners-Guide-Home)
+[新手指南主页](https://github.com/cmangos/issues/wiki/Beginners-Guide-Home)

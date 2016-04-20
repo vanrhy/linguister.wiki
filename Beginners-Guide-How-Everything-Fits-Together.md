@@ -1,16 +1,16 @@
-So you know what Github is, what CMaNGOS stands for and you have a general idea of what a database is. Hopefully you also understand what the realmd and mangosd applications are as well. How do all of these things communicate with each other and make it so you can play WoW on your own server? Read on and find out!
+现在你已经知道什么事Github,CMaNGOS是什么以及数据库的大概信息.希望你也明白了什么是realmd和mangosd应用程序.那么这些事物是之间是怎样联系在一起并且使你可以在自己的服务器上玩WOW的呢?我们继续往下看!
 
-# Why So Many Pieces?
-An MMO is a massively complicated piece of work and so it takes many different pieces to make it run. It's not as simple as playing a game on your local computer like The Sims or Skyrim. Why? Well in those types of games all of the information is stored on your computer and there is no need to be online to play them. They have their own databases built into the game and there is only one player so you only have to load each room or area where the player is. In an MMO, however, the entire game world is always running and there are multiple players communicating and interacting with it. Furthermore, variables throughout the world cannot be saved locally because: (1) the more information that is on the client, the more potential for hacking and exploiting there is because players have access to the client; and (2) different players interact with the same world which responds to their actions. Therefore information needs to be saved in a neutral location, otherwise information stored on one player's client would suddenly become unavailable to other players when that player disconnected from the game. All of this necessitates the concept of having a single "server" that hosts the world and multiple "clients" that connect to it.
+# 为什么要有这么多组件?
+一个大型多人在线游戏是需要许多不同的组件并运行的.它不是简单的在你的本地计算机上玩,比如《模拟人生》和《天际》.为什么呢？因为这些游戏的信息都是储存在你的本地计算机中,不需要联网玩.它们在游戏内有自己的内置数据库而且仅仅只有一个玩家,只需要根据玩家所在的地图和房间来加载信息.在一个大型多人在线游戏中,无论如何,整个游戏世界总是运行着的,里面有许多玩家并且可以进行交流和互动.除此之外,游戏世界的许多变量不能保存在本地,因为：(1)过多的信息保存在客户端的话,黑客会利用这些信息,因为玩家是可以获取客户端的信息的.(2)在同一个游戏世界中需要对不同的玩家进行不同的响应.因此信息需要保存在一个中立的地方,否在如果存放在一个玩家本地中的话,当其游戏客户东不可用或断线其他的玩家将访问不到这些信息.所有这些都需要有一个"服务器"概念,并且许多"客户端"链接到它.
 
-### The Game Server
-The mangosd.exe application is the server which runs the realm and all the events that happen inside of it. The game server not only hosts the physical environment but also manages all non-player actions and events such as NPCs and creatures, the weather system, game events like the various seasonal festivals, and pretty much anything else you can think of that isn't your character moving around.
+### 游戏服务器
+游戏里所有范围内的事件都在mangosd.exe应用中运行.游戏服务器不仅管理服务器的物理环境,也管理非玩家以及NPC和生物的动作和事件,天气系统,游戏事件比如季节性的节日事件,和其他你想得到的在你游戏角色周边的事件.
 
-### The Client
-The wow.exe application is the client which players use to launch the game and connect to and communicate with the game server.
+### 客户端
+wow.exe应用就是用来连接游戏服务器的客户端程序.
 
-### The Login Server
-You can't just connect to a server without having created an account first and so we need a login server to manage accounts and passwords. This is the realmd.exe application which also directs connecting clients to the realm that they want to play on after authenticating the player's login credentials.
+### 登陆服务器
+你不能在没有登陆账号的时候链接一台服务器,所以我们需要在服务器中创建一个登陆账号. This is the realmd.exe application which also directs connecting clients to the realm that they want to play on after authenticating the player's login credentials.
 
 ### The Database
 Even if we have a mangosd.exe and a realmd.exe running, there still needs to be a place to store the accounts and passwords and the objects and things in the game as well as the many variables associated with a single player; and so we have a third server called the database to store all of this information.
